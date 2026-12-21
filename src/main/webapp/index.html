@@ -1,10 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>IntelliEdu 智能教育管理平台</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f3f6fc;
+            font-family: "Microsoft YaHei", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 48px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 36px;
+        }
+
+        h2 {
+            color: #334155;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 18px;
+        }
+    </style>
 </head>
+
 <body>
+
+<div class="card">
+
+    <h1>IntelliEdu</h1>
+
+    <h2>智能教育管理平台</h2>
+
+    <p>Spring MVC 前后端通信测试</p>
+
+    <button onclick="testBackend()">
+        测试后端连接
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+    async function testBackend() {
+
+        const result = document.getElementById("result");
+
+        try {
+            const response = await fetch("./api/test");
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            result.style.color = "green";
+            result.textContent = data.message;
+
+        } catch (error) {
+
+            result.style.color = "red";
+            result.textContent = "连接失败：" + error.message;
+        }
+    }
+</script>
 
 </body>
 </html>
