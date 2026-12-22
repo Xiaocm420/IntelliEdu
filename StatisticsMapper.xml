@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.intelliedu.mapper.StatisticsMapper">
+
+    <select id="countStudents" resultType="long">
+        SELECT COUNT(*) FROM student
+    </select>
+
+    <select id="countTeachers" resultType="long">
+        SELECT COUNT(*) FROM teacher
+    </select>
+
+    <select id="countCourses" resultType="long">
+        SELECT COUNT(*) FROM course
+    </select>
+
+    <select id="countEnrollments" resultType="long">
+        SELECT COUNT(*) FROM enrollment
+    </select>
+
+    <select id="countScores" resultType="long">
+        SELECT COUNT(*) FROM score
+    </select>
+
+    <select id="averageScore" resultType="java.lang.Double">
+        SELECT ROUND(AVG(score), 1) FROM score
+    </select>
+
+    <select id="coursePopularity" resultType="CoursePopularity">
+        SELECT c.id AS course_id, c.course_no, c.name AS course_name, c.capacity,
+               COUNT(e.id) AS enrollment_count
+        FROM course c
+        LEFT JOIN enrollment e ON e.course_id = c.id
+        GROUP BY c.id, c.course_no, c.name, c.capacity
+        ORDER BY enrollment_count DESC, c.course_no ASC
+    </select>
+
+    <select id="scoreDistribution" resultType="ScoreBucket">
+        SELECT '0-59'   AS `range`, COUNT(*) AS count FROM score WHERE score &lt; 60
+        UNION ALL
+        SELECT '60-69'  AS `range`, COUNT(*) AS count FROM score WHERE score >= 60 AND score &lt; 70
+        UNION ALL
+        SELECT '70-79'  AS `range`, COUNT(*) AS count FROM score WHERE score >= 70 AND score &lt; 80
+        UNION ALL
+        SELECT '80-89'  AS `range`, COUNT(*) AS count FROM score WHERE score >= 80 AND score &lt; 90
+        UNION ALL
+        SELECT '90-100' AS `range`, COUNT(*) AS count FROM score WHERE score >= 90
+    </select>
+
+    <select id="majorDistribution" resultType="MajorCount">
+        SELECT major, COUNT(*) AS count
+        FROM student
+        GROUP BY major
+        ORDER BY count DESC, major ASC
+    </select>
+
+</mapper>

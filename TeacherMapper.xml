@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.intelliedu.mapper.TeacherMapper">
+
+    <sql id="columns">
+        t.id, t.teacher_no, t.name, t.title, t.department, t.phone, t.email,
+        DATE_FORMAT(t.created_at, '%Y-%m-%d %H:%i') AS created_at,
+        (SELECT COUNT(*) FROM course c WHERE c.teacher_id = t.id) AS course_count
+    </sql>
+
+    <sql id="conditions">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (t.teacher_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR t.name LIKE CONCAT('%', #{keyword}, '%')
+                     OR t.department LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="department != null and department != ''">
+                AND t.department = #{department}
+            </if>
+        </where>
+    </sql>
+
+    <select id="findPage" resultType="Teacher">
+        SELECT <include refid="columns"/>
+        FROM teacher t
+        <include refid="conditions"/>
+        ORDER BY t.teacher_no ASC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM teacher t
+        <include refid="conditions"/>
+    </select>
+
+    <select id="findById" resultType="Teacher">
+        SELECT <include refid="columns"/> FROM teacher t WHERE t.id = #{id}
+    </select>
+
+    <select id="findByTeacherNo" resultType="Teacher">
+        SELECT <include refid="columns"/> FROM teacher t WHERE t.teacher_no = #{teacherNo}
+    </select>
+
+    <select id="findDepartments" resultType="string">
+        SELECT DISTINCT department FROM teacher ORDER BY department
+    </select>
+
+    <select id="findAll" resultType="Teacher">
+        SELECT <include refid="columns"/> FROM teacher t ORDER BY t.teacher_no ASC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO teacher (teacher_no, name, title, department, phone, email)
+        VALUES (#{teacherNo}, #{name}, #{title}, #{department}, #{phone}, #{email})
+    </insert>
+
+    <update id="update">
+        UPDATE teacher
+        SET teacher_no = #{teacherNo},
+            name       = #{name},
+            title      = #{title},
+            department = #{department},
+            phone      = #{phone},
+            email      = #{email}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM teacher WHERE id = #{id}
+    </delete>
+
+    <select id="countCourses" resultType="int">
+        SELECT COUNT(*) FROM course WHERE teacher_id = #{teacherId}
+    </select>
+
+</mapper>

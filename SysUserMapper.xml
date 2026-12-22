@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.intelliedu.mapper.SysUserMapper">
+
+    <sql id="columns">
+        id, username, password_hash, salt, role, display_name, student_id,
+        DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') AS created_at
+    </sql>
+
+    <select id="findByUsername" resultType="SysUser">
+        SELECT <include refid="columns"/> FROM sys_user WHERE username = #{username}
+    </select>
+
+    <select id="findById" resultType="SysUser">
+        SELECT <include refid="columns"/> FROM sys_user WHERE id = #{id}
+    </select>
+
+</mapper>

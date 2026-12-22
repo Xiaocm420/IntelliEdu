@@ -81,14 +81,21 @@
             <version>${mysql.version}</version>
         </dependency>
 
-        <!-- 8. Jackson JSON 数据转换 -->
+        <!-- 8. HikariCP 连接池 -->
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>5.1.0</version>
+        </dependency>
+
+        <!-- 9. Jackson JSON 数据转换 -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
         </dependency>
 
-        <!-- 9. Jakarta Servlet API -->
+        <!-- 10. Jakarta Servlet API -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
@@ -96,7 +103,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- 10. JUnit 单元测试 -->
+        <!-- 11. JUnit 单元测试 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
