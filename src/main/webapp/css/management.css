@@ -1,0 +1,570 @@
+/* ============================================================
+   IntelliEdu 管理页面统一样式
+   维护人：C（前端业务）
+   说明：本文件只负责五个管理页面的布局与组件样式，
+        首页与登录页的样式仍由 B 维护，可在此基础上统一替换配色。
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f3f6fc;
+    color: #1f2937;
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ---------- 整体布局 ---------- */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    flex: 0 0 220px;
+    background: #1e293b;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+
+.sidebar .brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.sidebar .brand-sub {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 28px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sidebar nav a:hover {
+    background: #334155;
+    color: #ffffff;
+}
+
+.sidebar nav a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.sidebar .sidebar-footer {
+    margin-top: auto;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 32px 40px;
+}
+
+/* ---------- 顶部栏 ---------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.topbar .subtitle {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #475569;
+    font-size: 13px;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    padding: 20px 22px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.toolbar .spacer {
+    flex: 1;
+}
+
+/* ---------- 表单控件 ---------- */
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: #1f2937;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+.search-input {
+    width: 240px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    background: #e2e8f0;
+    color: #1f2937;
+}
+
+.btn:hover {
+    filter: brightness(0.97);
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-ghost {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---------- 表格 ---------- */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+table.data-table th,
+table.data-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f7;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+/* 较长内容（联系方式、专业班级等）允许换行，避免整张表横向滚动 */
+table.data-table td.wrap {
+    white-space: normal;
+    word-break: break-word;
+    min-width: 130px;
+}
+
+table.data-table th {
+    color: #64748b;
+    font-weight: 600;
+    background: #f8fafc;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+table.data-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+table.data-table td.actions {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.empty-row td {
+    text-align: center;
+    color: #94a3b8;
+    padding: 32px 0;
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.tag-success {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.tag-warning {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.tag-muted {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ---------- 分页 ---------- */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.pagination button {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.pagination .page-info {
+    margin: 0 6px;
+}
+
+/* ---------- 弹窗 ---------- */
+.modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-mask.show {
+    display: flex;
+}
+
+.modal {
+    width: 560px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid #eef2f7;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.modal-body {
+    padding: 20px 22px;
+}
+
+.modal-footer {
+    padding: 16px 22px;
+    border-top: 1px solid #eef2f7;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 13px;
+    color: #475569;
+}
+
+.field .hint {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.field .error {
+    font-size: 12px;
+    color: #dc2626;
+    display: none;
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+    border-color: #dc2626;
+}
+
+.field.invalid .error {
+    display: block;
+}
+
+/* ---------- 提示消息 ---------- */
+.toast-area {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 200;
+}
+
+.toast {
+    min-width: 220px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    background: #0f172a;
+    color: #ffffff;
+    animation: toast-in 0.2s ease-out;
+}
+
+.toast.success {
+    background: #15803d;
+}
+
+.toast.error {
+    background: #b91c1c;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- 确认框 ---------- */
+.confirm-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+}
+
+.confirm-mask.show {
+    display: flex;
+}
+
+.confirm-box {
+    width: 400px;
+    max-width: 90vw;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.28);
+}
+
+.confirm-box p {
+    margin: 0 0 20px;
+    line-height: 1.6;
+    color: #1f2937;
+}
+
+.confirm-box .confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.muted {
+    color: #94a3b8;
+}
+
+@media (max-width: 1200px) {
+    .sidebar {
+        width: 190px;
+        flex: 0 0 190px;
+    }
+
+    .main {
+        padding: 20px 20px 32px;
+    }
+
+    table.data-table {
+        font-size: 12.5px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+        padding: 9px 5px;
+    }
+
+    table.data-table td.wrap {
+        min-width: 100px;
+    }
+
+    table.data-table td.actions {
+        gap: 4px;
+    }
+
+    .search-input {
+        width: 190px;
+    }
+}
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        overflow-x: auto;
+    }
+
+    .sidebar .brand-sub,
+    .sidebar .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+    }
+
+    .main {
+        padding: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

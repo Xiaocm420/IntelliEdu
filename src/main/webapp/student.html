@@ -1,10 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>学生管理 · IntelliEdu</title>
+    <link rel="stylesheet" href="css/management.css?v=6">
 </head>
-<body>
+
+<body data-title="学生管理">
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">IntelliEdu</div>
+        <div class="brand-sub">智能教育管理平台</div>
+        <nav>
+            <a href="index.html" data-page="index">首页</a>
+            <a href="student.html" data-page="student">学生管理</a>
+            <a href="teacher.html" data-page="teacher">教师管理</a>
+            <a href="course.html" data-page="course">课程管理</a>
+            <a href="enrollment.html" data-page="enrollment">选课管理</a>
+            <a href="score.html" data-page="score">成绩管理</a>
+        </nav>
+        <div class="sidebar-footer">课程项目 · 五人协作<br>当前版本：学生 / 教师 / 课程 / 选课 / 成绩</div>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>学生管理</h1>
+                <div class="subtitle">维护学号、姓名、专业与班级，支持关键字搜索、专业筛选和分页</div>
+            </div>
+            <div class="user-box">
+                <span id="current-user">加载中…</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">退出登录</button>
+            </div>
+        </div>
+
+        <section class="card">
+
+            <div class="toolbar">
+                <input type="text" id="keyword" class="search-input" placeholder="搜索学号、姓名或班级">
+                <select id="major-filter">
+                    <option value="">全部专业</option>
+                </select>
+                <button type="button" class="btn btn-primary" id="search-btn">搜索</button>
+                <button type="button" class="btn btn-ghost" id="reset-btn">重置</button>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary" id="add-btn">+ 新增学生</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>学号</th>
+                        <th>姓名</th>
+                        <th>性别</th>
+                        <th>专业</th>
+                        <th>班级</th>
+                        <th>联系方式</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="table-body">
+                    <tr class="empty-row">
+                        <td colspan="7">正在加载…</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="modal-mask" id="student-modal">
+    <div class="modal">
+        <div class="modal-header" id="modal-title">新增学生</div>
+        <div class="modal-body">
+            <form id="student-form" novalidate>
+                <input type="hidden" name="id">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>学号 *</label>
+                        <input type="text" name="studentNo" maxlength="20" placeholder="例如 20230013">
+                        <span class="error"></span>
+                    </div>
+                    <div class="field">
+                        <label>姓名 *</label>
+                        <input type="text" name="name" maxlength="50" placeholder="例如 林晓">
+                        <span class="error"></span>
+                    </div>
+                    <div class="field">
+                        <label>性别</label>
+                        <select name="gender">
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                        <span class="error"></span>
+                    </div>
+                    <div class="field">
+                        <label>专业 *</label>
+                        <input type="text" name="major" maxlength="64" list="major-list" placeholder="例如 计算机科学与技术">
+                        <datalist id="major-list"></datalist>
+                        <span class="error"></span>
+                    </div>
+                    <div class="field">
+                        <label>班级 *</label>
+                        <input type="text" name="className" maxlength="64" placeholder="例如 计科2301">
+                        <span class="error"></span>
+                    </div>
+                    <div class="field">
+                        <label>手机号</label>
+                        <input type="text" name="phone" maxlength="20" placeholder="11 位手机号，可不填">
+                        <span class="error"></span>
+                    </div>
+                    <div class="field full">
+                        <label>邮箱</label>
+                        <input type="text" name="email" maxlength="100" placeholder="可不填">
+                        <span class="error"></span>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-close="student-modal">取消</button>
+            <button type="button" class="btn btn-primary" id="save-btn">保存</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/common.js?v=6"></script>
+<script src="js/student.js?v=6"></script>
 
 </body>
 </html>
