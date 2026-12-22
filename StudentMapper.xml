@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.intelliedu.mapper.StudentMapper">
+
+    <sql id="columns">
+        id, student_no, name, gender, major, class_name, phone, email,
+        DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') AS created_at
+    </sql>
+
+    <sql id="conditions">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (student_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR name LIKE CONCAT('%', #{keyword}, '%')
+                     OR class_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="major != null and major != ''">
+                AND major = #{major}
+            </if>
+        </where>
+    </sql>
+
+    <select id="findPage" resultType="Student">
+        SELECT <include refid="columns"/>
+        FROM student
+        <include refid="conditions"/>
+        ORDER BY student_no ASC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM student
+        <include refid="conditions"/>
+    </select>
+
+    <select id="findById" resultType="Student">
+        SELECT <include refid="columns"/> FROM student WHERE id = #{id}
+    </select>
+
+    <select id="findByStudentNo" resultType="Student">
+        SELECT <include refid="columns"/> FROM student WHERE student_no = #{studentNo}
+    </select>
+
+    <select id="findMajors" resultType="string">
+        SELECT DISTINCT major FROM student ORDER BY major
+    </select>
+
+    <select id="findAll" resultType="Student">
+        SELECT <include refid="columns"/> FROM student ORDER BY student_no ASC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO student (student_no, name, gender, major, class_name, phone, email)
+        VALUES (#{studentNo}, #{name}, #{gender}, #{major}, #{className}, #{phone}, #{email})
+    </insert>
+
+    <update id="update">
+        UPDATE student
+        SET student_no = #{studentNo},
+            name       = #{name},
+            gender     = #{gender},
+            major      = #{major},
+            class_name = #{className},
+            phone      = #{phone},
+            email      = #{email}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.intelliedu.mapper.ScoreMapper">
+
+    <!-- 以选课记录为主表左连成绩：未录入成绩的选课也会出现在列表中，score 为 null -->
+    <sql id="columns">
+        sc.id AS id, e.id AS enrollment_id, sc.score,
+        DATE_FORMAT(sc.recorded_at, '%Y-%m-%d %H:%i') AS recorded_at,
+        s.id AS student_id, s.student_no, s.name AS student_name,
+        c.id AS course_id, c.course_no, c.name AS course_name, c.credit,
+        e.semester
+    </sql>
+
+    <sql id="joins">
+        FROM enrollment e
+        JOIN student s ON s.id = e.student_id
+        JOIN course c ON c.id = e.course_id
+        LEFT JOIN score sc ON sc.enrollment_id = e.id
+    </sql>
+
+    <sql id="conditions">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (s.student_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR s.name LIKE CONCAT('%', #{keyword}, '%')
+                     OR c.course_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR c.name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="courseId != null">
+                AND e.course_id = #{courseId}
+            </if>
+            <if test="studentId != null">
+                AND e.student_id = #{studentId}
+            </if>
+        </where>
+    </sql>
+
+    <select id="findPage" resultType="Score">
+        SELECT <include refid="columns"/>
+        <include refid="joins"/>
+        <include refid="conditions"/>
+        ORDER BY (sc.id IS NULL) DESC, s.student_no ASC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        <include refid="joins"/>
+        <include refid="conditions"/>
+    </select>
+
+    <select id="findById" resultType="Score">
+        SELECT <include refid="columns"/>
+        <include refid="joins"/>
+        WHERE sc.id = #{id}
+    </select>
+
+    <select id="findByEnrollmentId" resultType="Score">
+        SELECT id, enrollment_id, score,
+               DATE_FORMAT(recorded_at, '%Y-%m-%d %H:%i') AS recorded_at
+        FROM score
+        WHERE enrollment_id = #{enrollmentId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO score (enrollment_id, score)
+        VALUES (#{enrollmentId}, #{score})
+    </insert>
+
+    <update id="update">
+        UPDATE score
+        SET score = #{score}, recorded_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM score WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByEnrollmentId">
+        DELETE FROM score WHERE enrollment_id = #{enrollmentId}
+    </delete>
+
+</mapper>

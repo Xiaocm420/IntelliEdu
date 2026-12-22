@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.intelliedu.mapper.CourseMapper">
+
+    <sql id="columns">
+        c.id, c.course_no, c.name, c.credit, c.hours, c.teacher_id,
+        t.name AS teacher_name, c.semester, c.capacity, c.description,
+        DATE_FORMAT(c.created_at, '%Y-%m-%d %H:%i') AS created_at,
+        (SELECT COUNT(*) FROM enrollment e WHERE e.course_id = c.id) AS enrolled_count
+    </sql>
+
+    <sql id="conditions">
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (c.course_no LIKE CONCAT('%', #{keyword}, '%')
+                     OR c.name LIKE CONCAT('%', #{keyword}, '%')
+                     OR t.name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="teacherId != null">
+                AND c.teacher_id = #{teacherId}
+            </if>
+            <if test="semester != null and semester != ''">
+                AND c.semester = #{semester}
+            </if>
+        </where>
+    </sql>
+
+    <select id="findPage" resultType="Course">
+        SELECT <include refid="columns"/>
+        FROM course c
+        JOIN teacher t ON t.id = c.teacher_id
+        <include refid="conditions"/>
+        ORDER BY c.course_no ASC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM course c
+        JOIN teacher t ON t.id = c.teacher_id
+        <include refid="conditions"/>
+    </select>
+
+    <select id="findById" resultType="Course">
+        SELECT <include refid="columns"/>
+        FROM course c JOIN teacher t ON t.id = c.teacher_id
+        WHERE c.id = #{id}
+    </select>
+
+    <select id="findByCourseNo" resultType="Course">
+        SELECT <include refid="columns"/>
+        FROM course c JOIN teacher t ON t.id = c.teacher_id
+        WHERE c.course_no = #{courseNo}
+    </select>
+
+    <select id="findAllWithStats" resultType="Course">
+        SELECT <include refid="columns"/>
+        FROM course c JOIN teacher t ON t.id = c.teacher_id
+        ORDER BY c.course_no ASC
+    </select>
+
+    <select id="findByTeacherId" resultType="Course">
+        SELECT <include refid="columns"/>
+        FROM course c JOIN teacher t ON t.id = c.teacher_id
+        WHERE c.teacher_id = #{teacherId}
+        ORDER BY c.course_no ASC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO course (course_no, name, credit, hours, teacher_id, semester, capacity, description)
+        VALUES (#{courseNo}, #{name}, #{credit}, #{hours}, #{teacherId}, #{semester}, #{capacity}, #{description})
+    </insert>
+
+    <update id="update">
+        UPDATE course
+        SET course_no   = #{courseNo},
+            name        = #{name},
+            credit      = #{credit},
+            hours       = #{hours},
+            teacher_id  = #{teacherId},
+            semester    = #{semester},
+            capacity    = #{capacity},
+            description = #{description}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM course WHERE id = #{id}
+    </delete>
+
+    <select id="countEnrollments" resultType="long">
+        SELECT COUNT(*) FROM enrollment WHERE course_id = #{courseId}
+    </select>
+
+</mapper>
